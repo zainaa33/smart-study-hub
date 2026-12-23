@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Study Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6558d3;
+    --primary-light: #eeeaff;
+    --dark: #24243b;
+    --muted: #85869b;
+    --bg: #f7f7fc;
+    --white: #ffffff;
+    --border: #eeeeF5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 28px 18px;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 42px;
+    padding-left: 10px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.menu-label {
+    color: #a5a5b5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin: 25px 0 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    color: #77788d;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-item span {
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+}
+
+.topbar {
+    background: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.search {
+    width: 280px;
+    padding: 11px 15px;
+    background: #f7f7fb;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    outline: none;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.content {
+    padding: 35px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg, #6558d3, #9184ef);
+    padding: 32px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    font-size: 13px;
+    opacity: .9;
+    line-height: 1.8;
+}
+
+.welcome button {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    margin-top: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* CARDS */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 17px;
+}
+
+.section-title h3 {
+    font-size: 17px;
+}
+
+.text-button {
+    border: none;
+    color: var(--primary);
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.course-card {
+    background: white;
+    padding: 21px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.course-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--primary-light);
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.course-card h4 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.course-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.progress-bar {
+    height: 7px;
+    background: #eeeef5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.btn-light {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: #d64d4d;
+}
+
+/* TABLE */
+
+.panel {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.table th, .table td {
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px;
+}
+
+.table th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.table td {
+    color: #55566d;
+}
+
+/* RESOURCES */
+
+.resource-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.resource-card h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.resource-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* QUIZ */
+
+.question {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question h4 {
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: var(--primary-light);
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+/* PROFILE */
+
+.profile-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 550px;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.field {
+    margin-top: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 7px;
+    }
+
+    .logo {
+        font-size: 0;
+        text-align: center;
+        padding: 0;
+    }
+
+    .logo span {
+        font-size: 19px;
+    }
+
+    .menu-label,
+    .nav-item .nav-text {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+    }
+
+    .topbar {
+        padding: 15px 12px;
+    }
+
+    .search {
+        width: 130px;
+    }
+
+    .content {
+        padding: 17px 12px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .table {
+        min-width: 500px;
+    }
+
+    .panel {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">Smart <span>Hub.</span></div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+        <span>▦</span><span class="nav-text">Dashboard</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('courses',this)">
+        <span>📚</span><span class="nav-text">My Courses</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('resources',this)">
+        <span>📁</span><span class="nav-text">Resources</span>
+    </div>
+
+    <div class="menu-label">LEARNING</div>
+
+    <div class="nav-item" onclick="showPage('quiz',this)">
+        <span>✍️</span><span class="nav-text">Quizzes</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('progress',this)">
+        <span>📈</span><span class="nav-text">My Progress</span>
+    </div>
+
+    <div class="menu-label">ACCOUNT</div>
+
+    <div class="nav-item" onclick="showPage('profile',this)">
+        <span>👤</span><span class="nav-text">My Profile</span>
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="nav-item">
+            <span>⚙️</span><span class="nav-text">Settings</span>
+        </div>
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+    <input class="search" type="search" placeholder="Search anything...">
+
+    <div class="user">
+        <span>Welcome, Student</span>
+        <div class="avatar">S</div>
+    </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+    <div class="welcome">
+        <h2>Welcome to Smart Study Hub 👋</h2>
+        <p>Your personal space to organize courses, discover resources,<br>
+        take quizzes and track your academic journey.</p>
+        <button onclick="showPage('courses')">Explore My Courses →</button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <h3 id="courseCount">4</h3>
+            <p>Enrolled Courses</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <h3 id="resourceCount">12</h3>
+            <p>Study Resources</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✍️</div>
+            <h3>8</h3>
+            <p>Completed Quizzes</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <h3>85%</h3>
+            <p>Average Score</p>
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h3>My Courses</h3>
+        <button class="text-button" onclick="showPage('courses')">View All →</button>
+    </div>
+
+    <div class="courses-grid" id="dashboardCourses"></div>
+
+</section>
+
+<!-- COURSES -->
+
+<section id="courses" class="page">
+
+    <div class="page-heading">
+        <h1>My Courses</h1>
+        <p>Manage your university courses and learning progress.</p>
+    </div>
+
+    <div class="section-title">
+        <h3>All Courses</h3>
+        <button class="btn" onclick="addCourse()">+ Add Course</button>
+    </div>
+
+    <div class="courses-grid" id="allCourses"></div>
+
+</section>
+
+<!-- RESOURCES -->
+
+<section id="resources" class="page">
+
+    <div class="page-heading">
+        <h1>Study Resources</h1>
+        <p>Keep all your learning materials in one place.</p>
+    </div>
+
+    <div class="section-title">
+        <h3>My Learning Materials</h3>
+        <button class="btn" onclick="addResource()">+ Add Resource</button>
+    </div>
+
+    <div id="resourceList"></div>
+
+</section>
+
+<!-- QUIZZES -->
+
+<section id="quiz" class="page">
+
+    <div class="page-heading">
+        <h1>Quick Quiz</h1>
+        <p>Test your knowledge and improve your skills.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Computer Science Quiz</h3>
+        <p style="color:#85869b;font-size:12px;margin-top:8px">
+            Choose the correct answer for each question.
+        </p>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <h4>1. What does HTML stand for?</h4>
+                <label class="option"><input type="radio" name="q1" value="0"> High Text Machine Language</label>
+                <label class="option"><input type="radio" name="q1" value="1"> HyperText Markup Language</label>
+                <label class="option"><input type="radio" name="q1" value="0"> Hyper Transfer Main Language</label>
+            </div>
+
+            <div class="question">
+                <h4>2. Which language is used to style web pages?</h4>
+                <label class="option"><input type="radio" name="q2" value="1"> CSS</label>
+                <label class="option"><input type="radio" name="q2" value="0"> SQL</label>
+                <label class="option"><input type="radio" name="q2" value="0"> Python</label>
+            </div>
+
+            <div class="question">
+                <h4>3. What does CPU stand for?</h4>
+                <label class="option"><input type="radio" name="q3" value="0"> Computer Personal Unit</label>
+                <label class="option"><input type="radio" name="q3" value="1"> Central Processing Unit</label>
+                <label class="option"><input type="radio" name="q3" value="0"> Control Program Utility</label>
+            </div>
+
+            <div class="question">
+                <h4>4. Which language adds interactivity to a web page?</h4>
+                <label class="option"><input type="radio" name="q4" value="1"> JavaScript</label>
+                <label class="option"><input type="radio" name="q4" value="0"> HTML</label>
+                <label class="option"><input type="radio" name="q4" value="0"> CSS</label>
+            </div>
+
+            <button class="btn" type="button" onclick="submitQuiz()">Submit Answers</button>
+
+        </form>
+
+        <div id="quizResult" style="margin-top:20px;font-weight:700"></div>
+    </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section id="progress" class="page">
+
+    <div class="page-heading">
+        <h1>My Progress</h1>
+        <p>Track your academic performance and achievements.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <h3>85%</h3>
+            <p>Average Performance</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>8</h3>
+            <p>Quizzes Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <h3>4</h3>
+            <p>Active Courses</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <h3>12</h3>
+            <p>Study Resources</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Course Progress</h3>
+        <div id="progressCourses"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Recent Quiz Results</h3>
+
+        <table class="table">
+            <tr>
+                <th>Quiz</th>
+                <th>Subject</th>
+                <th>Score</th>
+            </tr>
+            <tr>
+                <td>HTML Basics</td>
+                <td>Web Development</td>
+                <td>90%</td>
+            </tr>
+            <tr>
+                <td>Programming Quiz</td>
+                <td>Computer Science</td>
+                <td>85%</td>
+            </tr>
+        </table>
+    </div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+    <div class="page-heading">
+        <h1>My Profile</h1>
+        <p>Manage your personal and academic information.</p>
+    </div>
+
+    <div class="profile-box">
+
+        <div class="profile-avatar">S</div>
+
+        <h2>Student Profile</h2>
+        <p style="color:#85869b;font-size:12px;margin-top:8px">
+            Welcome to your personal learning account.
+        </p>
+
+        <div class="field">
+            <label>Full Name</label>
+            <input id="profileName" type="text" value="Student Name">
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input id="profileEmail" type="email" value="student@example.com">
+        </div>
+
+        <div class="field">
+            <label>University</label>
+            <input type="text" value="University Student">
+        </div>
+
+        <button class="btn" style="margin-top:22px" onclick="saveProfile()">
+            Save Changes
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+
+// NAVIGATION
+
+function showPage(page, element) {
+
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    if(element) {
+        element.classList.add('active');
+    } else {
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if(item.getAttribute('onclick')?.includes("'" + page + "'")) {
+                item.classList.add('active');
+            }
+        });
+    }
+}
+
+// COURSE DATA
+
+let courses = [
+    {name:"Web Development", code:"CS301", icon:"💻", progress:75},
+    {name:"Database Systems", code:"CS302", icon:"🗄️", progress:60},
+    {name:"Artificial Intelligence", code:"AI401", icon:"🤖", progress:85},
+    {name:"Computer Networks", code:"CS303", icon:"🌐", progress:45}
+];
+
+// DISPLAY COURSES
+
+function renderCourses() {
+
+    const html = courses.map((course,index) => `
+        <div class="course-card">
+
+            <div class="course-icon">${course.icon}</div>
+
+            <h4>${course.name}</h4>
+
+            <p>${course.code}</p>
+
+            <div class="progress-label">
+                <span>Course Progress</span>
+                <span>${course.progress}%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:${course.progress}%"></div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn btn-light" onclick="editCourse(${index})">Edit</button>
+                <button class="btn btn-danger" onclick="deleteCourse(${index})">Delete</button>
+            </div>
+
+        </div>
+    `).join("");
+
+    document.getElementById("allCourses").innerHTML = html;
+    document.getElementById("dashboardCourses").innerHTML = html;
+
+    document.getElementById("courseCount").textContent = courses.length;
+
+    document.getElementById("progressCourses").innerHTML = courses.map(course => `
+        <div style="margin:22px 0">
+            <div class="progress-label">
+                <span>${course.name}</span>
+                <span>${course.progress}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:${course.progress}%"></div>
+            </div>
+        </div>
+    `).join("");
+}
+
+function addCourse() {
+
+    let name = prompt("Enter course name:");
+    if(!name || !name.trim()) return;
+
+    let code = prompt("Enter course code:");
+    if(!code || !code.trim()) return;
+
+    courses.push({
+        name:name.trim(),
+        code:code.trim(),
+        icon:"📘",
+        progress:0
+    });
+
+    renderCourses();
+}
+
+function editCourse(index) {
+
+    let name = prompt("Edit course name:", courses[index].name);
+
+    if(name && name.trim()) {
+        courses[index].name = name.trim();
+        renderCourses();
+    }
+}
+
+function deleteCourse(index) {
+
+    if(confirm("Are you sure you want to delete this course?")) {
+        courses.splice(index,1);
+        renderCourses();
+    }
+}
+
+// RESOURCES
+
+let resources = [
+    {name:"HTML Complete Notes",type:"PDF Notes",course:"Web Development"},
+    {name:"Database SQL Guide",type:"Study Guide",course:"Database Systems"},
+    {name:"AI Introduction Video",type:"Video",course:"Artificial Intelligence"},
+    {name:"Networking Fundamentals",type:"External Link",course:"Computer Networks"}
+];
+
+function renderResources() {
+
+    document.getElementById("resourceList").innerHTML =
+    resources.map((resource,index) => `
+        <div class="resource-card">
+            <div>
+                <h4>📄 ${resource.name}</h4>
+                <p>${resource.type} · ${resource.course}</p>
+            </div>
+            <button class="btn btn-danger" onclick="deleteResource(${index})">Delete</button>
+        </div>
+    `).join("");
+
+    document.getElementById("resourceCount").textContent = resources.length;
+}
+
+function addResource() {
+
+    let name = prompt("Enter resource title:");
+    if(!name || !name.trim()) return;
+
+    let type = prompt("Enter resource type (PDF, Link, Video):");
+    if(!type || !type.trim()) return;
+
+    let course = prompt("Enter course name:");
+    if(!course || !course.trim()) return;
+
+    resources.push({name:name.trim(),type:type.trim(),course:course.trim()});
+
+    renderResources();
+}
+
+function deleteResource(index) {
+
+    if(confirm("Delete this resource?")) {
+        resources.splice(index,1);
+        renderResources();
+    }
+}
+
+// QUIZ
+
+function submitQuiz() {
+
+    let form = document.getElementById("quizForm");
+    let score = 0;
+
+    for(let i=1; i<=4; i++) {
+
+        let answer = form.querySelector('input[name="q'+i+'"]:checked');
+
+        if(!answer) {
+            alert("Please answer all questions first.");
+            return;
+        }
+
+        score += Number(answer.value);
+    }
+
+    let percentage = (score / 4) * 100;
+
+    document.getElementById("quizResult").textContent =
+        "Your Score: " + score + "/4 (" + percentage + "%)";
+
+}
+
+// PROFILE
+
+function saveProfile() {
+
+    let name = document.getElementById("profileName").value;
+
+    if(!name.trim()) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    alert("Profile information updated successfully!");
+}
+
+// INITIALIZE
+
+renderCourses();
+renderResources();
+
+</script>
+
+</body>
+</html>
